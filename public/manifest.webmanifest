@@ -1,0 +1,11 @@
+{
+  "name": "TaskFlow — Productivity Dashboard",
+  "short_name": "TaskFlow",
+  "description": "A premium task and productivity workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F7FA",
+  "theme_color": "#7C3AED",
+  "orientation": "portrait-primary",
+  "icons": [{ "src": "/taskflow-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
