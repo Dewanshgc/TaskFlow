@@ -21,7 +21,7 @@ export function AssistantPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [creating, setCreating] = useState(false)
-  const listRef = useRef<HTMLDivElement>(null)
+  const composerRef = useRef<HTMLFormElement>(null)
   const queryClient = useQueryClient()
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export function AssistantPage() {
       if (!activeConversation) setActiveConversation(conversationId)
       const updated = await listAssistantConversations()
       setConversations(updated)
-      requestAnimationFrame(() => listRef.current?.scrollTo({ top:listRef.current.scrollHeight, behavior:'smooth' }))
+      requestAnimationFrame(() => composerRef.current?.scrollIntoView({ block: 'nearest' }))
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'The assistant couldn’t respond.')
     } finally {
@@ -94,9 +94,9 @@ export function AssistantPage() {
 
   return <div className="assistant-page"><header className="assistant-heading"><div><p className="eyebrow">TaskFlow AI</p><h1>AI Assistant</h1></div><button className="secondary-button" onClick={reset}><RotateCcw size={16} />New chat</button></header>
     <div className="assistant-layout"><aside className="assistant-history"><header><strong>Recent chats</strong></header>{historyLoading ? <p className="history-empty">Loading history…</p> : conversations.length ? conversations.map((conversation) => <button key={conversation.id} className={`history-item ${activeConversation === conversation.id ? 'active' : ''}`} onClick={() => { setHistoryLoading(true); setActiveConversation(conversation.id) }}><Sparkles size={15} /><div><strong>{conversation.title}</strong><small>{new Date(conversation.updatedAt).toLocaleString()}</small></div></button>) : <p className="history-empty">Your saved conversations will appear here.</p>}</aside>
-      <section className="assistant-chat"><div className="chat-messages" ref={listRef}>{messages.map((message) => <div className={`chat-message ${message.role}`} key={message.id}>{message.role === 'assistant' ? <span className="assistant-avatar"><Sparkles size={16} /></span> : null}<div className="chat-bubble"><p>{message.text}</p>{message.confirmation ? <Confirmation confirmation={message.confirmation} busy={creating} confirmed={message.confirmed} onConfirm={() => message.confirmation && void confirmProposal(message.confirmation, message.id)} /> : null}</div></div>) }{loading ? <div className="chat-message assistant"><span className="assistant-avatar"><Sparkles size={16} /></span><div className="typing-bubble"><i /><i /><i /></div></div> : null}{error ? <div className="assistant-error">{error}</div> : null}</div>
+      <section className="assistant-chat"><div className="chat-messages">{messages.map((message) => <div className={`chat-message ${message.role}`} key={message.id}>{message.role === 'assistant' ? <span className="assistant-avatar"><Sparkles size={16} /></span> : null}<div className="chat-bubble"><p>{message.text}</p>{message.confirmation ? <Confirmation confirmation={message.confirmation} busy={creating} confirmed={message.confirmed} onConfirm={() => message.confirmation && void confirmProposal(message.confirmation, message.id)} /> : null}</div></div>) }{loading ? <div className="chat-message assistant"><span className="assistant-avatar"><Sparkles size={16} /></span><div className="typing-bubble"><i /><i /><i /></div></div> : null}{error ? <div className="assistant-error">{error}</div> : null}</div>
         {messages.length === 1 && !activeConversation ? <div className="chat-suggestions">{suggestions.map((suggestion) => <button key={suggestion} onClick={() => send(suggestion)}>{suggestion}</button>)}</div> : null}
-        <form className="chat-composer" onSubmit={(event) => { event.preventDefault(); void send() }}><textarea value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask TaskFlow AI..." onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send() } }} /><button type="submit" disabled={!input.trim() || loading} aria-label="Send message"><Send size={18} /></button></form>
+        <form ref={composerRef} className="chat-composer" onSubmit={(event) => { event.preventDefault(); void send() }}><textarea value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask TaskFlow AI..." onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void send() } }} /><button type="submit" disabled={!input.trim() || loading} aria-label="Send message"><Send size={18} /></button></form>
       </section>
     </div>
   </div>
