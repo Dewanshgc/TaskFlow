@@ -1,19 +1,10 @@
 # TaskFlow
 
-TaskFlow is a React and TypeScript productivity dashboard built with the adaptive violet design system.
+TaskFlow is a React, TypeScript, Supabase task and calendar app using an adaptive violet design system.
 
-## Authentication setup
+## Local development
 
-Supabase authentication is ready for integration. Configure:
-
-```text
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key
-```
-
-Until these variables are configured, authentication actions display a clear configuration error and never claim that persistence succeeded.
-
-## Development
+Configure `.env.local` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`, then run:
 
 ```text
 npm install
@@ -22,49 +13,24 @@ npm run lint
 npm run build
 ```
 
-# React + TypeScript + Vite
+## Database setup
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Apply Supabase migrations in timestamp order. The task lifecycle migration adds reminder/archive/completion timestamps, comments, and activity history. The workspace role migration restricts which roles an Admin can assign. Authenticated users need the grants and RLS policies defined in the workspace RLS migration before task queries work.
 
-Currently, two official plugins are available:
+## Current feature scope
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Supabase login, registration, password reset, protected routes, and profile settings.
+- Task creation, editing, inline status/priority changes, search, filters, sorting, server pagination, bulk status changes, starring, reminders, archiving, comments, and activity history.
+- Table, list, and Kanban task views; Today, Upcoming, Inbox, Important, and Completed filters.
+- Workspace selection, workspace creation, role-aware membership display, and workspace role editing.
+- Workspace invitation emails through the `invite-workspace-member` Supabase Edge Function.
+- Month, week, day, and agenda calendar views, event CRUD, and task deadline overlays.
+- System/light/dark themes with local-first initialization and authenticated profile synchronization.
+- Database-backed dashboard counts, task status/priority distribution, today's agenda, and timezone-aware seven-day completion trend.
+- Assignment, task/comment activity, workspace invitation, and due-reminder notifications, with read state and profile-backed notification preferences.
 
-## React Compiler
+The assistant sends conversation context to the server-side `taskflow-assistant` Supabase Edge Function, which calls OpenAI and returns task or event proposals for explicit user confirmation. The provider key is never sent to the browser. For local Edge Function development, place `OPENAI_API_KEY` in the ignored `supabase/functions/.env`; for production, set the Supabase secret. Deploy with `supabase functions deploy taskflow-assistant`; optionally set `OPENAI_MODEL` to override the default. Task proposals save through `chatgpt-task`; event proposals save through the calendar table with the user's workspace access enforced by RLS. Deploy invitations with `supabase functions deploy invite-workspace-member` and configure Supabase Auth email delivery before testing workspace invitations.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Production
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
-
-## PWA and final checks
-
-The app includes a web manifest and production-only service worker registration.
-
-Run local validation:
-
-```text
-npm run lint
-npm run build
-npm run preview
-```
-
-Development data is isolated in feature service adapters. Supabase credentials must be supplied through environment variables before authentication and persistence can operate in production.
+Deploy the frontend through the linked Vercel project after the required Supabase migrations are applied. The Vercel rewrite sends client-side routes to `index.html`. Configure the same Supabase public URL and anon key in Vercel's environment settings.

@@ -1,10 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router-dom'
-import { AuthConfigurationError, requestPasswordReset, signIn, signOut, signUp, updatePassword } from './authService'
+import { AuthConfigurationError, requestPasswordReset, signIn, signUp, updatePassword } from './authService'
 import { AuthLayout, PasswordField } from './AuthLayout'
 import { forgotSchema, loginSchema, registerSchema, resetSchema, type ForgotValues, type LoginValues, type RegisterValues, type ResetValues } from './authSchema'
+import { supabase } from '../../lib/supabase'
 
 function errorMessage(error: unknown) {
   if (error instanceof AuthConfigurationError) return error.message
@@ -19,7 +20,7 @@ export function LoginPage() {
   const submit = form.handleSubmit(async (values) => {
     setServerError('')
     try {
-      const { error } = await signIn(values.email, values.password)
+      const { error } = await signIn(values.email, values.password, values.remember)
       if (error) setServerError(error.message)
       else navigate('/overview')
     } catch (error) {
@@ -70,10 +71,20 @@ export function ResetPasswordPage() {
 }
 
 export function VerificationPage() {
-  return <AuthLayout title="Email verification" subtitle="Confirming your account..."><div className="auth-success"><strong>Verification complete</strong><p>You can now continue to TaskFlow.</p><Link className="auth-submit auth-link" to="/overview">Continue</Link></div></AuthLayout>
-}
-
-export async function logoutAndRedirect(navigate: (path: string) => void) {
-  await signOut().catch(() => undefined)
-  navigate('/login')
+  const [status, setStatus] = useState<'checking'|'complete'|'failed'>(() => supabase ? 'checking' : 'failed')
+  useEffect(() => {
+    if (!supabase) return
+    let active = true
+    const finish = (session: { user: unknown } | null) => { if (active && session) setStatus('complete') }
+    void supabase.auth.getSession().then(({ data }) => finish(data.session))
+    const { data:auth } = supabase.auth.onAuthStateChange((_event, session) => finish(session))
+    const timeout = window.setTimeout(() => { if (active) setStatus((current) => current === 'complete' ? current : 'failed') }, 10_000)
+    return () => { active = false; window.clearTimeout(timeout); auth.subscription.unsubscribe() }
+  }, [])
+  const copy = status === 'checking'
+    ? { title:'Email verification', subtitle:'Confirming your account...', message:'Please wait while TaskFlow verifies your email.' }
+    : status === 'complete'
+      ? { title:'Email verified', subtitle:'Your account is ready.', message:'You can now continue to TaskFlow.' }
+      : { title:'Verification link unavailable', subtitle:'We could not verify this session.', message:'Open the latest verification link from your email, or sign in if your account is already verified.' }
+  return <AuthLayout title={copy.title} subtitle={copy.subtitle}><div className="auth-success"><strong>{copy.title}</strong><p>{copy.message}</p>{status === 'complete' ? <Link className="auth-submit auth-link" to="/overview">Continue</Link> : status === 'failed' ? <Link className="auth-submit auth-link" to="/login">Back to sign in</Link> : <span className="loading-spinner" aria-label="Verifying email" />}</div></AuthLayout>
 }

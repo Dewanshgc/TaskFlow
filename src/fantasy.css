@@ -1,0 +1,367 @@
+/* Shared fantasy styling */
+.app-shell {
+  background: radial-gradient(ellipse at top right, var(--accent-soft), transparent 54rem), var(--background);
+}
+.sidebar {
+  background: linear-gradient(155deg, var(--surface) 40%, var(--elevated));
+}
+.brand-name,
+.auth-brand strong {
+  font: 700 23px/1 var(--heading);
+  letter-spacing: -0.04em;
+}
+.brand-mark {
+  border: 1px solid color-mix(in srgb, var(--ornament) 75%, var(--accent));
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.nav-item.active {
+  box-shadow: inset 2px 0 var(--ornament);
+}
+.topbar {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+.theme-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 40px;
+  padding-inline: 9px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--accent);
+}
+.theme-select svg { flex: none; }
+.theme-select select {
+  min-height: 36px;
+  padding: 0 3px;
+  border: 0;
+  background: var(--surface);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.theme-select:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#root :is(h1, h2),
+.stats-grid .stat-main strong {
+  font-family: var(--heading);
+}
+.main-content :is(.tasks-heading, .calendar-heading, .workspace-heading, .task-view-heading, .assistant-heading, .settings-heading, .notifications-heading) {
+  position: relative;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: linear-gradient(108deg, var(--surface) 35%, var(--accent-soft));
+  box-shadow: var(--shadow-card);
+}
+.main-content :is(.tasks-heading, .calendar-heading, .workspace-heading, .task-view-heading, .assistant-heading, .settings-heading, .notifications-heading)::before {
+  content: '';
+  position: absolute;
+  inset: 9px auto auto 12px;
+  width: 5px;
+  height: 5px;
+  background: var(--ornament);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.main-content :is(.tasks-heading, .calendar-heading, .workspace-heading, .task-view-heading, .assistant-heading, .settings-heading, .notifications-heading) h1 {
+  font-size: clamp(25px, 3vw, 36px);
+}
+.primary-button,
+.auth-submit {
+  box-shadow: inset 0 1px #ffffff35, 0 3px 9px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+:is(.primary-button, .auth-submit):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text-on-accent));
+}
+
+.dashboard .dashboard-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(216px, 26vw, 340px);
+  padding: clamp(23px, 4vw, 54px);
+  gap: 16px;
+  border: 1px solid #b5a3d3;
+  border-radius: var(--radius-card);
+  color: #fff7ed;
+  background: linear-gradient(90deg, #171626f5, #1b1830bb 42%, #1b183000 92%), var(--fantasy-art) center 48% / cover #211d36;
+  box-shadow: var(--shadow-card);
+}
+.dashboard-hero::after,
+.auth-visual::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #f5e1b464;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+.dashboard .dashboard-hero h1 {
+  font-size: clamp(32px, 4.5vw, 60px);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.dashboard .dashboard-hero .eyebrow {
+  margin-bottom: 10px;
+  color: #f5dfb3;
+  letter-spacing: 0.14em;
+}
+.dashboard .dashboard-hero p:last-child { color: #eee5f7; }
+.dashboard-hero .primary-button {
+  flex-shrink: 0;
+  background: #f3dfb9;
+  color: #30203d;
+}
+.dashboard-hero .primary-button:hover:not(:disabled) { background: #fff0d3; }
+
+.dashboard .stats-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+}
+.stats-grid .stat-card {
+  min-height: 86px;
+  grid-template-rows: auto;
+  border-top: 2px solid color-mix(in srgb, var(--ornament) 55%, var(--border));
+  background: linear-gradient(150deg, var(--surface) 60%, var(--elevated));
+}
+.stats-grid .stat-main strong { font-size: 28px; }
+.card-header h2 { letter-spacing: -0.015em; }
+
+.auth-layout {
+  background: radial-gradient(ellipse at top right, var(--accent-soft), transparent 68%), var(--background);
+}
+.auth-visual {
+  isolation: isolate;
+  color: #fff7ed;
+  background: linear-gradient(140deg, #171626d9, #201b3370 58%, #17162618), var(--fantasy-art) 64% center / cover #211d36;
+}
+.auth-brand { color: #fff7ed; }
+.auth-visual-content { right: 32px; }
+.auth-visual h1 { font-size: clamp(38px, 5.5vw, 80px); }
+.auth-visual-content > p { opacity: 1; }
+.auth-panel { position: relative; padding-block: 76px 32px; }
+.auth-theme { position: absolute; top: 19px; right: 24px; }
+.auth-card {
+  width: min(478px, 100%);
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+.theme-preview { background: var(--background); }
+.theme-preview i:first-child,
+.theme-preview i:nth-child(2) { background: var(--surface); }
+.theme-preview i:nth-child(3) {
+  background: linear-gradient(130deg, var(--accent-soft) 55%, color-mix(in srgb, var(--accent) 52%, var(--accent-soft)));
+}
+
+@media (max-width: 767px) {
+  .dashboard .dashboard-hero { align-items: flex-start; flex-direction: column; justify-content: flex-end; }
+  .dashboard .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .auth-visual h1 { font-size: clamp(30px, 7.5vw, 44px); }
+}
+
+/* Layered scenery, restrained ornament, and interactive states */
+:root {
+  scrollbar-color: var(--metal) var(--background);
+  scroll-padding-block-start: calc(var(--topbar-height) + 16px);
+}
+::selection { background: var(--accent); color: var(--text-on-accent); }
+
+.app-shell { position: relative; isolation: isolate; }
+.shell-main { position: relative; }
+.shell-main::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(82svh, 760px);
+  background:
+    linear-gradient(0deg, var(--background), var(--scene-wash) 74%),
+    linear-gradient(var(--scene-tint), var(--scene-tint)),
+    var(--fantasy-art) center 38% / cover;
+  pointer-events: none;
+}
+.sidebar {
+  --text-primary: var(--nav-text);
+  --text-secondary: var(--nav-muted);
+  --surface: var(--nav-base);
+  --elevated: var(--nav-shade);
+  --border: color-mix(in srgb, var(--metal-light) 24%, var(--nav-base));
+  --accent: var(--metal-light);
+  --accent-soft: color-mix(in srgb, var(--metal-light) 17%, var(--nav-base));
+  --text-on-accent: var(--nav-base);
+  background:
+    radial-gradient(ellipse at top, var(--nav-shade), transparent 65%),
+    linear-gradient(0deg, var(--nav-base), transparent 70%),
+    linear-gradient(var(--scene-tint), var(--scene-tint)),
+    var(--nav-base);
+  border-inline-end-color: var(--metal);
+}
+.brand-row { min-height: 52px; }
+.brand-mark {
+  background: linear-gradient(140deg, var(--metal-light), var(--metal));
+  color: var(--scene-base);
+  border: 1px solid var(--metal-light);
+  border-radius: 12px 4px 12px 4px;
+  box-shadow: inset 0 0 0 2px #fff4d066, 0 4px 12px #100e2740;
+}
+.sidebar-nav {
+  scrollbar-width: thin;
+  scrollbar-color: var(--metal) transparent;
+}
+.nav-section-bottom { border-color: var(--border); }
+.sidebar :is(.nav-item, .workspace-switcher, .collapse-button) {
+  border: 1px solid transparent;
+  color: var(--nav-muted);
+}
+.sidebar :is(.workspace-switcher, .collapse-button) { border-color: var(--border); }
+.sidebar .nav-item.active,
+.sidebar .nav-item:hover {
+  border-color: var(--border);
+  color: var(--nav-text);
+  background: linear-gradient(90deg, var(--accent-soft), transparent);
+  box-shadow: inset 2px 0 var(--metal-light);
+}
+.sidebar .nav-item.active svg { color: var(--metal-light); }
+.topbar {
+  border-bottom-color: color-mix(in srgb, var(--metal) 42%, var(--border));
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+}
+.mobile-nav {
+  border-top-color: var(--metal);
+  background: color-mix(in srgb, var(--surface) 93%, transparent);
+  backdrop-filter: blur(18px);
+}
+.mobile-nav a.active { background: var(--accent-soft); }
+
+.main-content :is(.tasks-heading, .calendar-heading, .workspace-heading, .task-view-heading, .assistant-heading, .settings-heading, .notifications-heading) {
+  min-height: 124px;
+  padding: clamp(23px, 3.2vw, 42px);
+  color: #fff7e9;
+  background:
+    linear-gradient(95deg, var(--scene-base) 8%, color-mix(in srgb, var(--scene-base) 85%, transparent) 55%, transparent),
+    linear-gradient(var(--scene-tint), var(--scene-tint)),
+    var(--fantasy-art) center 44% / cover var(--scene-base);
+  border-color: var(--metal);
+}
+.main-content :is(.tasks-heading, .calendar-heading, .workspace-heading, .task-view-heading, .assistant-heading, .settings-heading, .notifications-heading)::before {
+  inset: 6px;
+  width: auto;
+  height: auto;
+  transform: none;
+  background: none;
+  border: 1px solid #ffe8bd55;
+  border-radius: calc(var(--radius-card) - 4px);
+}
+.main-content :is(.tasks-heading, .calendar-heading, .workspace-heading, .task-view-heading, .assistant-heading, .settings-heading, .notifications-heading) :is(.eyebrow, h1 + p) {
+  color: #fff0d6;
+}
+.dashboard .dashboard-hero {
+  background:
+    linear-gradient(90deg, var(--scene-base) 2%, color-mix(in srgb, var(--scene-base) 77%, transparent) 39%, transparent 90%),
+    linear-gradient(var(--scene-tint), var(--scene-tint)),
+    var(--fantasy-art) center 48% / cover var(--scene-base);
+  border-color: var(--metal);
+}
+.auth-visual {
+  background:
+    linear-gradient(130deg, var(--scene-base), transparent 88%),
+    linear-gradient(var(--scene-tint), var(--scene-tint)),
+    var(--fantasy-art) 64% center / cover var(--scene-base);
+}
+.auth-layout { background: linear-gradient(135deg, var(--background), var(--accent-soft)); }
+
+:is(.card, .stat-card, .task-management-table, .task-list, .task-view-list, .kanban-column, .month-calendar, .time-calendar, .agenda-calendar, .workspace-list, .workspace-panel, .assistant-history, .assistant-chat, .settings-content, .notification-center, .auth-card, .task-dialog) {
+  border-color: color-mix(in srgb, var(--metal) 42%, var(--border));
+  background-image: linear-gradient(153deg, var(--surface) 45%, var(--elevated));
+  box-shadow: var(--shadow-card);
+}
+:is(.card-header, .task-table .task-head, .task-management-table .task-head, .month-weekdays, .kanban-column > header, .workspace-panel > header, .notification-center > header, .assistant-history > header) {
+  border-bottom-color: color-mix(in srgb, var(--metal) 40%, var(--border));
+}
+.card-header h2,
+.workspace-panel h3,
+.kanban-column > header strong {
+  font-family: var(--heading);
+  font-weight: 700;
+}
+:is(.dashboard-empty, .task-empty, .activity-empty, .history-empty) {
+  border-radius: var(--radius-button);
+  background: radial-gradient(ellipse at top, var(--accent-soft), transparent 72%);
+}
+:is(.stat-icon, .workspace-list-icon, .workspace-detail-icon, .assistant-avatar, .notification-icon) {
+  border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  border-radius: 10px 4px 10px 4px;
+}
+.month-cell.today { background: var(--accent-soft); }
+:is(.task-row:not(.task-head), .task-view-row, .notification-row):hover {
+  background-color: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+}
+:is(.field input, .field select, .field textarea, .theme-select, .task-search, .global-search, .chat-composer) {
+  border-color: color-mix(in srgb, var(--metal) 42%, var(--border));
+}
+:is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:is(.primary-button, .auth-submit, .mobile-create, .chat-composer button) {
+  border: 1px solid color-mix(in srgb, var(--metal-light) 44%, var(--accent));
+  background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 84%, var(--scene-base)));
+  box-shadow: inset 0 0 0 2px #fff3d224, 0 4px 12px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.dashboard-hero .primary-button {
+  color: var(--scene-base);
+  background: linear-gradient(140deg, #fff0cc, var(--metal-light));
+}
+@media (hover: hover) {
+  :is(.primary-button, .auth-submit, .mobile-create, .chat-composer button):hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: inset 0 0 0 2px #fff3d250, 0 5px 15px color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+  :is(.secondary-button, .icon-button, .theme-select, .theme-option, .quick-actions button, .workspace-list-item, .history-item, .calendar-event, .chat-suggestions button):hover:not(:disabled) {
+    border-color: var(--metal);
+    background-color: var(--accent-soft);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root { scroll-behavior: smooth; }
+  :is(button, .nav-item, .mobile-nav a, .theme-select, .task-row, .task-view-row) {
+    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 180ms ease, filter 180ms ease, translate 180ms ease;
+  }
+  :is(.primary-button, .secondary-button, .auth-submit, .icon-button, .theme-option, .quick-actions button):active:not(:disabled) {
+    translate: 0 1px;
+  }
+  .main-content :is(.dashboard-hero, .tasks-heading, .calendar-heading, .workspace-heading, .task-view-heading, .assistant-heading, .settings-heading, .notifications-heading),
+  .auth-card { animation: page-arrival 300ms ease-out; }
+
+  @supports (animation-timeline: scroll()) {
+    .shell-main::before {
+      animation: scenery-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 600px;
+    }
+  }
+}
+
+@keyframes page-arrival {
+  from { opacity: 0.55; translate: 0 7px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes scenery-drift {
+  from { translate: 0 0; }
+  to { translate: 0 -70px; }
+}
+
+@media (max-width: 767px) {
+  .auth-visual { height: 204px; }
+  .auth-visual-content { top: auto; bottom: 21px; }
+  .main-content :is(.tasks-heading, .calendar-heading, .workspace-heading, .task-view-heading, .assistant-heading, .settings-heading, .notifications-heading) {
+    min-height: 106px;
+  }
+}

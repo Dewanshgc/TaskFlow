@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { calendarService, type CalendarEvent } from '../services/calendarService'
 
-export function useCalendar(month: string, workspace: string) {
-  return useQuery({ queryKey: ['calendar', month, workspace], queryFn: () => calendarService.list(month, workspace) })
+export function useCalendar(startDate: string, endDate: string, workspace: string) {
+  return useQuery({ queryKey: ['calendar', startDate, endDate, workspace], queryFn: () => calendarService.list(startDate, endDate, workspace) })
 }
 
 export function useCalendarMutations() {

@@ -11,4 +11,8 @@ export type Task = {
   dueDate: string
   category: string
   starred: boolean
+  archivedAt?: string
+  reminderAt?: string
+  assigneeId?: string
+  workspaceId?: string
 }

@@ -11,6 +11,9 @@ self.addEventListener('activate', (event) => {
 })
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return
-  event.respondWith(fetch(event.request).catch(() => caches.match(event.request).then((cached) => cached || caches.match('/'))))
+  if (event.request.mode !== 'navigate') return
+  event.respondWith(fetch(event.request).catch(async () => {
+    const cache = await caches.open(CACHE)
+    return await cache.match('/') ?? Response.error()
+  }))
 })

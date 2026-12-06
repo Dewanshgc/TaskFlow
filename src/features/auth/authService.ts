@@ -11,7 +11,8 @@ function requireSupabase() {
   return supabase
 }
 
-export async function signIn(email: string, password: string) {
+export async function signIn(email: string, password: string, remember: boolean) {
+  window.localStorage.setItem('taskflow-remember-session', String(remember))
   return requireSupabase().auth.signInWithPassword({ email, password })
 }
 
@@ -19,7 +20,7 @@ export async function signUp(fullName: string, email: string, password: string) 
   return requireSupabase().auth.signUp({
     email,
     password,
-    options: { data: { full_name: fullName } },
+    options: { data: { full_name: fullName }, emailRedirectTo: `${window.location.origin}/verify-email` },
   })
 }
 

@@ -1,0 +1,129 @@
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f2f0f8;
+  --surface: #fdfbff;
+  --elevated: #f7f2ff;
+  --text-primary: #25203b;
+  --text-secondary: #635b78;
+  --border: #ded6ed;
+  --accent: #61439b;
+  --accent-soft: #eee5fc;
+  --text-on-accent: #fff;
+  --ornament: #a17a43;
+  --success: #23704e;
+  --warning: #924812;
+  --danger: #b5304f;
+  --info: #355caa;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #131322;
+  --surface: #1c1b30;
+  --elevated: #24233d;
+  --text-primary: #f4efff;
+  --text-secondary: #bdb5d0;
+  --border: #38344f;
+  --accent: #c0a6ff;
+  --accent-soft: #332852;
+  --text-on-accent: #211636;
+  --ornament: #dcc08a;
+  --success: #7bdab0;
+  --warning: #f4c47d;
+  --danger: #ffa0b1;
+  --info: #a5bcff;
+}
+
+[data-theme="blue"] {
+  color-scheme: light;
+  --background: #eaf3fa;
+  --surface: #f9fdff;
+  --elevated: #edf7fc;
+  --text-primary: #18304b;
+  --text-secondary: #47617a;
+  --border: #c9deeb;
+  --accent: #235e93;
+  --accent-soft: #dcedfb;
+  --text-on-accent: #fff;
+  --ornament: #428791;
+  --success: #20694f;
+  --warning: #8c4511;
+  --danger: #ae2e4e;
+  --info: #235e93;
+}
+
+[data-theme="warm"] {
+  color-scheme: light;
+  --background: #f9eee2;
+  --surface: #fffbf5;
+  --elevated: #fff3e5;
+  --text-primary: #3e2931;
+  --text-secondary: #755660;
+  --border: #ead7c7;
+  --accent: #96452f;
+  --accent-soft: #f8e1d4;
+  --text-on-accent: #fff;
+  --ornament: #ac7845;
+  --success: #286446;
+  --warning: #864610;
+  --danger: #aa2f47;
+  --info: #445b99;
+}
+
+:root {
+  --info-soft: color-mix(in srgb, var(--info) 12%, var(--surface));
+  --amber: #f59e0b;
+  --blue: #60a5fa;
+  --shadow-card: 0 2px 4px #17132908, 0 12px 34px #17132910;
+  --fantasy-art: url('./assets/celestial-valley.jpg');
+}
+
+/* Theme-specific scenery and materials */
+:root {
+  --scene-base: #242a48;
+  --scene-tint: #59457a65;
+  --scene-wash: #f2f0f8d9;
+  --metal: #9d794c;
+  --metal-light: #ead8ab;
+  --nav-base: #272841;
+  --nav-shade: #363353;
+  --nav-text: #f7eedf;
+  --nav-muted: #d7c9dc;
+}
+
+[data-theme="dark"] {
+  --scene-base: #13182f;
+  --scene-tint: #17183575;
+  --scene-wash: #131322df;
+  --metal: #bda371;
+  --metal-light: #f3dbab;
+  --nav-base: #141627;
+  --nav-shade: #28243e;
+  --nav-text: #fff4e2;
+  --nav-muted: #c9bad5;
+}
+
+[data-theme="blue"] {
+  --scene-base: #142f52;
+  --scene-tint: #14708a70;
+  --scene-wash: #eaf3fad9;
+  --metal: #46767f;
+  --metal-light: #c7e7ed;
+  --nav-base: #172d45;
+  --nav-shade: #23546d;
+  --nav-text: #f0fbff;
+  --nav-muted: #c7dee9;
+}
+
+[data-theme="warm"] {
+  --scene-base: #472a39;
+  --scene-tint: #9c4b2c70;
+  --scene-wash: #f9eee2dc;
+  --metal: #a46f40;
+  --metal-light: #f1d3a8;
+  --nav-base: #392531;
+  --nav-shade: #663747;
+  --nav-text: #fff1df;
+  --nav-muted: #e9cbbf;
+}
