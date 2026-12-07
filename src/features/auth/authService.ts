@@ -30,6 +30,14 @@ export async function requestPasswordReset(email: string) {
   })
 }
 
+export async function resendSignupVerification(email: string) {
+  return requireSupabase().auth.resend({
+    type: 'signup',
+    email,
+    options: { emailRedirectTo: `${window.location.origin}/verify-email` },
+  })
+}
+
 export async function updatePassword(password: string) {
   return requireSupabase().auth.updateUser({ password })
 }
